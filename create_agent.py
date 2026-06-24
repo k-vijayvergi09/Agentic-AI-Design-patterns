@@ -1,13 +1,14 @@
 import sys
 import os
 
-BOILERPLATE = '''from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough, RunnableBranch
-import os
+BOILERPLATE = '''import os
 
-os.environ["GOOGLE_API_KEY"] = "AQ.Ab8RN6LM7hfpXCWY3heIt_bNsqcnFv9UW9rWKHcXt_Y5drEucw"
+from langchain_google_genai import ChatGoogleGenerativeAI
+from config import get_env
+
+api_key = get_env("GOOGLE_API_KEY")
+if api_key:
+    os.environ["GOOGLE_API_KEY"] = api_key
 
 try:
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
@@ -21,7 +22,7 @@ def main():
     if not llm:
         print("Language model is not initialized. Exiting.")
         return
-    
+
     # Add your code here
 
 
